@@ -51,7 +51,7 @@ export default function PaymentsSection() {
       <div
         role="img"
         aria-label="The four payment types in STA"
-        className="border-sta-line box-border w-full overflow-hidden rounded-2xl border bg-white shadow-[0_24px_48px_rgba(11,27,77,0.10)]"
+        className="border-sta-line bg-sta-card shadow-sta-card box-border w-full overflow-hidden rounded-2xl border"
       >
         <div className="border-sta-line text-sta-navy border-b px-5 py-[18px] text-[16px] font-semibold">
           New payment

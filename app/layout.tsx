@@ -4,6 +4,8 @@ import { IBM_Plex_Mono, IBM_Plex_Sans } from 'next/font/google'
 
 import { Analytics } from '@vercel/analytics/next'
 
+import ThemeProvider from '@/components/ThemeProvider'
+
 import './globals.css'
 
 const plexSans = IBM_Plex_Sans({
@@ -29,13 +31,16 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
+    // suppressHydrationWarning: next-themes sets the theme class on <html>
+    // before React hydrates.
     <html
       lang="en"
+      suppressHydrationWarning
       // scroll-pt: in-page anchors land below the sticky 73px landing header.
       className={`${plexSans.variable} ${plexMono.variable} h-full scroll-pt-[73px] antialiased`}
     >
       <body className="flex min-h-full flex-col">
-        {children}
+        <ThemeProvider>{children}</ThemeProvider>
         <Analytics />
       </body>
     </html>

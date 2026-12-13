@@ -50,25 +50,107 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-/* Landing palette, from the STA design mockup. */
+/*
+ * Landing palette, from the STA design mockup. The mockup is light only; the
+ * light values are the dApp's light tokens, and each dark value is the
+ * matching token of the dApp's `.dark` block (org/dApp src/app/globals.css),
+ * so the landing and the app look the same in either theme.
+ */
+@theme inline {
+  --color-sta-navy: var(--sta-navy);
+  --color-sta-hero: var(--sta-hero);
+  --color-sta-fill: var(--sta-fill);
+  --color-sta-ink: var(--sta-ink);
+  --color-sta-muted: var(--sta-muted);
+  --color-sta-blue: var(--sta-blue);
+  --color-sta-blue-strong: var(--sta-blue-strong);
+  --color-sta-primary: var(--sta-primary);
+  --color-sta-primary-hover: var(--sta-primary-hover);
+  --color-sta-blue-soft: var(--sta-blue-soft);
+  --color-sta-surface: var(--sta-surface);
+  --color-sta-card: var(--sta-card);
+  --color-sta-line: var(--sta-line);
+  --color-sta-line-soft: var(--sta-line-soft);
+  --color-sta-border: var(--sta-border);
+  --color-sta-ring: var(--sta-ring);
+  --color-sta-chevron: var(--sta-chevron);
+  --color-sta-green: var(--sta-green);
+  --color-sta-green-soft: var(--sta-green-soft);
+  --color-sta-green-dot: var(--sta-green-dot);
+  --shadow-sta-preview: 0 30px 60px var(--sta-shadow-preview);
+  --shadow-sta-card: 0 24px 48px var(--sta-shadow-card);
+}
+
+/* What sits on the navy band (call to action and footer). The band stays
+ * navy in both themes, so these do not change with it. */
 @theme {
-  --color-sta-navy: #0b1b4d;
-  --color-sta-ink: #3a4466;
-  --color-sta-muted: #59627f;
-  --color-sta-blue: #2551e0;
-  --color-sta-blue-strong: #1e46c7;
-  --color-sta-blue-soft: #eef2fd;
   --color-sta-deep: #1a3a9e;
-  --color-sta-surface: #f4f6fa;
-  --color-sta-line: #e3e7ef;
-  --color-sta-line-soft: #eef1f6;
-  --color-sta-border: #c9d0de;
-  --color-sta-ring: #c9d1ea;
-  --color-sta-chevron: #8a93ae;
   --color-sta-dim: #8c98c2;
-  --color-sta-green: #0b6b3f;
-  --color-sta-green-soft: #e6f5ec;
-  --color-sta-green-dot: #18a058;
+  --color-sta-hero-muted: #c9d1ea;
+  --color-sta-hero-tint: #eef2fd;
+}
+
+:root {
+  /* Text: ink (headings), body copy, secondary */
+  --sta-navy: #0b1b4d;
+  --sta-ink: #3a4466;
+  --sta-muted: #59627f;
+  /* The navy band behind the call to action and the footer */
+  --sta-hero: #0b1b4d;
+  /* Small solid marks under white content: ticked check, progress bar,
+   * toggle thumb, frozen shield */
+  --sta-fill: #0b1b4d;
+  /* Blue as text and icons */
+  --sta-blue: #2551e0;
+  --sta-blue-strong: #1e46c7;
+  /* Blue as a fill under white text (buttons) */
+  --sta-primary: #2551e0;
+  --sta-primary-hover: #1e46c7;
+  --sta-blue-soft: #eef2fd;
+  /* Page and cards */
+  --sta-surface: #f4f6fa;
+  --sta-card: #ffffff;
+  /* Lines */
+  --sta-line: #e3e7ef;
+  --sta-line-soft: #eef1f6;
+  --sta-border: #c9d0de;
+  --sta-ring: #c9d1ea;
+  --sta-chevron: #8a93ae;
+  /* Status */
+  --sta-green: #0b6b3f;
+  --sta-green-soft: #e6f5ec;
+  --sta-green-dot: #18a058;
+  /* Shadows' colours */
+  --sta-shadow-preview: rgba(11, 27, 77, 0.14);
+  --sta-shadow-card: rgba(11, 27, 77, 0.1);
+}
+
+.dark {
+  --sta-navy: #e8ecf7;
+  --sta-ink: #c3cae0;
+  --sta-muted: #a3acc6;
+  /* Still navy, and set apart from the near-black page beside it. */
+  --sta-hero: #111c4a;
+  /* The dApp's primary: a dark navy mark would vanish on a dark card, and
+   * white keeps 4.5:1 on it. */
+  --sta-fill: #3565eb;
+  --sta-blue: #8fb5ff;
+  --sta-blue-strong: #8fb5ff;
+  --sta-primary: #3565eb;
+  --sta-primary-hover: #2a55d6;
+  --sta-blue-soft: #1a2a5e;
+  --sta-surface: #0b1020;
+  --sta-card: #121933;
+  --sta-line: #253052;
+  --sta-line-soft: #1c2442;
+  --sta-border: #33406a;
+  --sta-ring: #33406a;
+  --sta-chevron: #6e7895;
+  --sta-green: #4ade9b;
+  --sta-green-soft: #0f3326;
+  --sta-green-dot: #4ade9b;
+  --sta-shadow-preview: rgba(0, 0, 0, 0.4);
+  --sta-shadow-card: rgba(0, 0, 0, 0.3);
 }
 
 :root {
@@ -108,8 +190,9 @@
 }
 
 .dark {
-  --background: oklch(0.12 0.02 264);
-  --foreground: oklch(0.95 0.01 240);
+  /* The page behind the landing: the dApp's dark background and ink. */
+  --background: #0b1020;
+  --foreground: #e8ecf7;
   --card: oklch(0.15 0.02 264);
   --card-foreground: oklch(0.95 0.01 240);
   --popover: oklch(0.14 0.02 264);
@@ -738,6 +821,7 @@
     transform: translateX(0);
   }
 }
+/* The Active/Frozen labels: white on the thumb, muted beside it. */
 @keyframes c26k26 {
   0% {
     color: #ffffff;
@@ -747,10 +831,10 @@
     animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
   }
   41.0% {
-    color: #59627f;
+    color: var(--sta-muted);
   }
   88.0% {
-    color: #59627f;
+    color: var(--sta-muted);
     animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
   }
   97.0% {
@@ -762,10 +846,10 @@
 }
 @keyframes c26k27 {
   0% {
-    color: #59627f;
+    color: var(--sta-muted);
   }
   32.0% {
-    color: #59627f;
+    color: var(--sta-muted);
     animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
   }
   41.0% {
@@ -776,10 +860,10 @@
     animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
   }
   97.0% {
-    color: #59627f;
+    color: var(--sta-muted);
   }
   100% {
-    color: #59627f;
+    color: var(--sta-muted);
   }
 }
 @media (prefers-reduced-motion: reduce) {

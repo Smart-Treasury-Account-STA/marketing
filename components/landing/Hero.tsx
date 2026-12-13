@@ -11,19 +11,28 @@ export default function Hero() {
     <section
       id="product"
       aria-label="Introduction"
-      className="to-sta-surface bg-linear-to-b from-white"
+      className="to-sta-surface from-sta-card bg-linear-to-b"
     >
       <div className="mx-auto flex w-full max-w-[1200px] flex-wrap items-center gap-14 px-5 pt-16 pb-20 sm:px-10 lg:pt-[88px] lg:pb-24">
         <div className="flex min-w-0 flex-[1_1_440px] flex-col gap-6">
           <span className="bg-sta-blue-soft text-sta-blue-strong inline-flex items-center gap-2 self-start rounded-full px-3 py-1.5 text-[13px] font-medium">
             Built on
+            {/* CSS picks the wordmark, so nothing waits for the theme. */}
             <Image
               src="/stellar-wordmark-black.png"
               alt="Stellar"
               width={191}
               height={48}
               unoptimized
-              className="block h-[13px] w-auto"
+              className="block h-[13px] w-auto dark:hidden"
+            />
+            <Image
+              src="/stellar-wordmark-white.png"
+              alt="Stellar"
+              width={480}
+              height={120}
+              unoptimized
+              className="hidden h-[13px] w-auto dark:block"
             />
           </span>
           <h1 className="text-sta-navy m-0 text-[42px] leading-[1.08] font-bold tracking-[-0.02em] sm:text-[56px]">

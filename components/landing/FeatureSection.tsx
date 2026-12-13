@@ -34,7 +34,7 @@ export default function FeatureSection({
     <section
       id={id}
       aria-label={label}
-      className={tone === 'surface' ? 'bg-sta-surface' : 'bg-white'}
+      className={tone === 'surface' ? 'bg-sta-surface' : 'bg-sta-card'}
     >
       <div
         className={cn(

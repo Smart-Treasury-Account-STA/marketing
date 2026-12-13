@@ -69,7 +69,7 @@ export default function GuardiansSection() {
         >
           <span
             data-odo=""
-            className="bg-sta-navy absolute top-1 left-1 h-9 w-24 rounded-[18px]"
+            className="bg-sta-fill absolute top-1 left-1 h-9 w-24 rounded-[18px]"
             style={{ animation: `c26k25 ${CYCLE}s infinite` }}
           />
           <span
@@ -103,8 +103,11 @@ function Shield({ frozen = false }: { frozen?: boolean }) {
     >
       <path
         d="M0 -52 -42 -36v30c0 28 18 48 42 56 24-8 42-28 42-56v-30z"
-        fill={frozen ? '#0B1B4D' : '#FFFFFF'}
-        stroke={frozen ? '#0B1B4D' : '#C9D1EA'}
+        className={
+          frozen
+            ? 'fill-sta-fill stroke-sta-fill'
+            : 'fill-sta-card stroke-sta-ring'
+        }
         strokeWidth="2.5"
         strokeLinejoin="round"
       />
@@ -112,7 +115,7 @@ function Shield({ frozen = false }: { frozen?: boolean }) {
         transform="translate(0 -4.1) scale(2.2)"
         d="M-6 -1h12v9h-12zM-3.5 -1v-3a3.5 3.5 0 0 1 7 0v3"
         fill="none"
-        stroke={frozen ? '#FFFFFF' : '#C9D1EA'}
+        className={frozen ? 'stroke-white' : 'stroke-sta-ring'}
         strokeWidth="1.3"
         strokeLinecap="round"
         strokeLinejoin="round"

@@ -11,10 +11,11 @@ const buttonLinkVariants = cva(
   {
     variants: {
       variant: {
-        primary: 'bg-sta-blue hover:bg-sta-blue-strong text-white',
+        primary: 'bg-sta-primary hover:bg-sta-primary-hover text-white',
         secondary:
-          'border-sta-border text-sta-navy hover:bg-sta-surface border bg-white',
-        inverse: 'text-sta-navy hover:bg-sta-blue-soft bg-white',
+          'border-sta-border text-sta-navy hover:bg-sta-surface bg-sta-card border',
+        // On the navy band, which stays navy in both themes: so does this.
+        inverse: 'text-sta-hero hover:bg-sta-hero-tint bg-white',
       },
       size: {
         sm: 'h-[42px] px-[18px] text-[15px]',

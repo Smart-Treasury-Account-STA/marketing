@@ -85,7 +85,7 @@ function CheckStep({
             style={{ animation: `${circle} ${CYCLE}s infinite` }}
           >
             <EmptyCircle />
-            <span className="bg-sta-navy flex size-7 items-center justify-center rounded-full text-white">
+            <span className="bg-sta-fill flex size-7 items-center justify-center rounded-full text-white">
               <CheckIcon size={15} />
             </span>
             <EmptyCircle />
@@ -95,7 +95,7 @@ function CheckStep({
           <span className="bg-sta-line relative mx-1.5 h-0.5 flex-1 overflow-hidden rounded-[1px]">
             <span
               data-odo=""
-              className="bg-sta-navy absolute inset-0 origin-left"
+              className="bg-sta-fill absolute inset-0 origin-left"
               // The keyframes animate `transform`; Tailwind's scale-x-* would
               // set the separate `scale` property and keep the bar empty.
               style={{
@@ -115,6 +115,6 @@ function CheckStep({
 
 function EmptyCircle() {
   return (
-    <span className="border-sta-ring box-border block size-7 rounded-full border-2 bg-white" />
+    <span className="border-sta-ring bg-sta-card box-border block size-7 rounded-full border-2" />
   )
 }

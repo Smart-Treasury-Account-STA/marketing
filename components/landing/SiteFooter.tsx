@@ -20,7 +20,7 @@ export default function SiteFooter() {
       </span>
       <nav
         aria-label="Footer"
-        className="text-sta-ring flex flex-wrap gap-6 text-[14px]"
+        className="text-sta-hero-muted flex flex-wrap gap-6 text-[14px]"
       >
         {footerLinks.map(({ label, href }) => (
           <a

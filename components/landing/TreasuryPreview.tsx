@@ -1,5 +1,7 @@
 import Image from 'next/image'
 
+import { cn } from '@/lib/utils'
+
 import RollingText from './RollingText'
 import { CalendarIcon } from './icons'
 
@@ -10,14 +12,15 @@ import { CalendarIcon } from './icons'
 const balances = [
   {
     token: 'USDC',
-    icon: '/usdc.svg',
+    icon: { src: '/usdc.svg' },
     keyframes: 'c26k1',
     available: ['19,842.50', '14,917.50', '19,842.50'],
     committed: '8,405.00',
   },
   {
     token: 'XLM',
-    icon: '/xlm.png',
+    // A black mark on a transparent ground: white on the dark theme.
+    icon: { src: '/xlm.png', className: 'dark:invert' },
     keyframes: 'c26k2',
     available: ['81,260.00', '69,510.00', '81,260.00'],
     committed: '11,750.00',
@@ -122,7 +125,7 @@ export default function TreasuryPreview() {
     <div
       role="img"
       aria-label="Preview of a treasury overview in STA, payments running on their dates"
-      className="bg-sta-surface border-sta-line box-border flex w-full flex-col gap-3.5 rounded-[18px] border p-5 text-left shadow-[0_30px_60px_rgba(11,27,77,0.14)]"
+      className="bg-sta-surface border-sta-line shadow-sta-preview box-border flex w-full flex-col gap-3.5 rounded-[18px] border p-5 text-left"
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
         <span className="flex items-baseline gap-2.5">
@@ -146,16 +149,16 @@ export default function TreasuryPreview() {
         {balances.map(({ token, icon, keyframes, available, committed }) => (
           <div
             key={token}
-            className="border-sta-line flex flex-[1_1_200px] flex-col gap-2.5 rounded-xl border bg-white p-4"
+            className="border-sta-line bg-sta-card flex flex-[1_1_200px] flex-col gap-2.5 rounded-xl border p-4"
           >
             <span className="text-sta-navy flex items-center gap-2 text-[13px] font-semibold">
               <Image
-                src={icon}
+                src={icon.src}
                 alt=""
                 width={24}
                 height={24}
                 unoptimized
-                className="size-6 object-contain"
+                className={cn('size-6 object-contain', icon.className)}
               />
               {token}
             </span>
@@ -180,7 +183,7 @@ export default function TreasuryPreview() {
         ))}
       </div>
 
-      <div className="border-sta-line rounded-xl border bg-white pt-3">
+      <div className="border-sta-line bg-sta-card rounded-xl border pt-3">
         <span className="flex items-center justify-between px-4 pb-2.5">
           <span className="text-sta-navy text-[13px] font-semibold">
             Upcoming payments
