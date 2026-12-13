@@ -4,3 +4,5 @@
 // from a different Next.js app.
 export const APP_URL = '/app'
 export const DOCS_URL = '/docs'
+
+export const GITHUB_URL = 'https://github.com/Smart-Treasury-Account-STA'

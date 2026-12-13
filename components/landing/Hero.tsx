@@ -1,69 +1,56 @@
-'use client'
+import Image from 'next/image'
 
-import Link from 'next/link'
+import { APP_URL, DOCS_URL } from '@/lib/links'
 
-import { motion } from 'framer-motion'
-import { ArrowRight, CheckCircle2 } from 'lucide-react'
-
-import { APP_URL } from '@/lib/links'
-
-import HeroOrb from './HeroOrb'
-import StellarLogo from './StellarLogo'
-import { proofPoints } from './landingData'
+import ButtonLink from './ButtonLink'
+import TreasuryPreview from './TreasuryPreview'
+import { ArrowRightIcon, LockIcon } from './icons'
 
 export default function Hero() {
   return (
     <section
-      id="top"
-      className="mx-auto grid max-w-7xl gap-12 px-5 pt-16 pb-20 lg:grid-cols-[1fr_0.9fr] lg:px-8 lg:pt-24 lg:pb-28"
+      id="product"
+      aria-label="Introduction"
+      className="to-sta-surface bg-linear-to-b from-white"
     >
-      <motion.div
-        initial={{ opacity: 0, y: 24 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.65 }}
-        className="self-center"
-      >
-        <div className="border-border bg-card text-muted-foreground inline-flex items-center gap-3 rounded-full border px-4 py-2 text-sm">
-          <StellarLogo className="text-foreground h-5 w-5" />
-          Built on Stellar for programmable treasury operations
+      <div className="mx-auto flex w-full max-w-[1200px] flex-wrap items-center gap-14 px-5 pt-16 pb-20 sm:px-10 lg:pt-[88px] lg:pb-24">
+        <div className="flex min-w-0 flex-[1_1_440px] flex-col gap-6">
+          <span className="bg-sta-blue-soft text-sta-blue-strong inline-flex items-center gap-2 self-start rounded-full px-3 py-1.5 text-[13px] font-medium">
+            Built on
+            <Image
+              src="/stellar-wordmark-black.png"
+              alt="Stellar"
+              width={191}
+              height={48}
+              unoptimized
+              className="block h-[13px] w-auto"
+            />
+          </span>
+          <h1 className="text-sta-navy m-0 text-[42px] leading-[1.08] font-bold tracking-[-0.02em] sm:text-[56px]">
+            Programmable treasury on Stellar
+          </h1>
+          <p className="text-sta-ink m-0 text-[17px] leading-[1.6] sm:text-[19px]">
+            Automate payments, approvals and treasury workflows under predefined
+            on-chain rules.
+          </p>
+          <div className="flex flex-wrap gap-3">
+            <ButtonLink href={APP_URL}>
+              Open the app
+              <ArrowRightIcon size={18} />
+            </ButtonLink>
+            <ButtonLink href={DOCS_URL} variant="secondary">
+              Read the docs
+            </ButtonLink>
+          </div>
+          <span className="text-sta-muted flex items-center gap-2 text-[14px]">
+            <LockIcon size={16} />
+            Your keys never leave your wallet.
+          </span>
         </div>
-        <p className="text-primary mt-10 font-mono text-xs tracking-[0.3em] uppercase">
-          Smart Treasury
-        </p>
-        <h1 className="font-heading text-foreground mt-5 max-w-4xl text-5xl font-bold tracking-[-0.04em] sm:text-7xl lg:text-8xl">
-          Programmable treasury on Stellar
-        </h1>
-        <p className="text-muted-foreground mt-7 max-w-2xl text-lg leading-8">
-          Smart Treasury helps teams automate payments, approvals, and treasury
-          workflows under predefined onchain rules.
-        </p>
-        <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-          <a
-            href={APP_URL}
-            className="bg-primary text-primary-foreground inline-flex items-center justify-center rounded-full px-7 py-4 font-semibold transition hover:shadow-[0_0_0_4px_hsl(var(--primary)/0.18)]"
-          >
-            Launch App <ArrowRight className="ml-2 h-4 w-4" />
-          </a>
-          <Link
-            href="#use-cases"
-            className="border-border bg-background text-foreground hover:border-primary inline-flex items-center justify-center rounded-full border px-7 py-4 font-semibold transition hover:shadow-[0_0_0_4px_hsl(var(--primary)/0.12)]"
-          >
-            Explore Use Cases
-          </Link>
+        <div className="min-w-0 flex-[1_1_520px]">
+          <TreasuryPreview />
         </div>
-        <div className="mt-10 grid gap-3 sm:grid-cols-2">
-          {proofPoints.map((point) => (
-            <div
-              key={point}
-              className="text-muted-foreground flex items-center gap-3 text-sm"
-            >
-              <CheckCircle2 className="text-primary h-4 w-4" />
-              {point}
-            </div>
-          ))}
-        </div>
-      </motion.div>
-      <HeroOrb />
+      </div>
     </section>
   )
 }

@@ -1,25 +1,35 @@
-import CoreFeatures from '@/components/landing/CoreFeature'
-import Footer from '@/components/landing/Footer'
+import GetStarted from '@/components/landing/GetStarted'
+import GuardiansSection from '@/components/landing/GuardiansSection'
 import Hero from '@/components/landing/Hero'
-import ProductSection from '@/components/landing/ProductSection'
-import SiteNav from '@/components/landing/SiteNav'
-import StellarSection from '@/components/landing/StellarSection'
-import UseCases from '@/components/landing/UseCases'
-import Vision from '@/components/landing/Vision'
-import WorkflowSection from '@/components/landing/WorkflowSection'
+import PaymentsSection from '@/components/landing/PaymentsSection'
+import RulesSection from '@/components/landing/RulesSection'
+import SecuritySection from '@/components/landing/SecuritySection'
+import SiteFooter from '@/components/landing/SiteFooter'
+import SiteHeader from '@/components/landing/SiteHeader'
 
 export default function Home() {
   return (
-    <main className="bg-background text-foreground min-h-screen overflow-hidden">
-      <SiteNav />
-      <Hero />
-      <ProductSection />
-      <WorkflowSection />
-      <CoreFeatures />
-      <UseCases />
-      <StellarSection />
-      <Vision />
-      <Footer />
-    </main>
+    // `leading-[normal]`: the design is set with the browser's default line
+    // height, not Tailwind's 1.5. No overflow clipping on this tree: it would
+    // break the sticky header.
+    <div
+      id="top"
+      className="bg-sta-navy text-sta-navy font-sans leading-[normal]"
+    >
+      <SiteHeader />
+      <main>
+        <Hero />
+        <RulesSection />
+        <PaymentsSection />
+        <GuardiansSection />
+        <SecuritySection />
+      </main>
+      {/* One background for the call to action and the footer: the glow is
+          anchored to the bottom of the pair. */}
+      <div className="bg-[radial-gradient(900px_400px_at_50%_100%,var(--color-sta-deep)_0%,var(--color-sta-navy)_70%)]">
+        <GetStarted />
+        <SiteFooter />
+      </div>
+    </div>
   )
 }
