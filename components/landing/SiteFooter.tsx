@@ -32,15 +32,16 @@ export default function SiteFooter() {
           </a>
         ))}
       </nav>
-      <span className="text-sta-dim inline-flex items-center gap-2 text-[14px]">
-        Built on
+      {/* The corrected design's values, as is (Landing.dc.html footer). */}
+      <span className="text-sta-dim inline-flex items-baseline text-[14px]">
+        <span className="relative -top-px">Built on</span>
         <Image
           src="/stellar-wordmark-white.png"
           alt="Stellar"
           width={480}
           height={120}
           unoptimized
-          className="block h-[14px] w-auto"
+          className="relative top-[2.62px] ml-[4.6px] block h-[15.72px] w-auto"
         />
       </span>
     </footer>
